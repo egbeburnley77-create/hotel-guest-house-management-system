@@ -92,7 +92,7 @@ export default function Checkin() {
       ) : (
         <div className="space-y-4">
           {filtered.map((b) => (
-            <Card key={b.id} className="flex items-center justify-between p-5">
+            <Card key={b.id} className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 p-5">
               <div>
                 <p className="font-semibold text-slate-900">
                   {b.guest?.name ?? "Guest"}
@@ -102,7 +102,7 @@ export default function Checkin() {
                   {formatDate(b.check_in_date)} → {formatDate(b.check_out_date)}
                 </p>
               </div>
-              <div className="flex items-center gap-3">
+              <div className="flex items-center justify-between sm:justify-end gap-3 w-full sm:w-auto border-t border-slate-100 pt-3 sm:border-0 sm:pt-0">
                 <Badge
                   variant={b.status === "checked_in" ? "green" : "blue"}
                 >

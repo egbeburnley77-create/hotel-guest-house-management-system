@@ -8,14 +8,14 @@ interface PageHeaderProps {
 
 export function PageHeader({ title, subtitle, action }: PageHeaderProps) {
   return (
-    <div className="mb-8 flex items-start justify-between gap-4">
+    <div className="mb-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
       <div>
-        <h1 className="text-4xl font-bold tracking-tight text-slate-900">
+        <h1 className="text-2xl sm:text-4xl font-bold tracking-tight text-slate-900">
           {title}
         </h1>
-        {subtitle && <p className="mt-1 text-slate-500">{subtitle}</p>}
+        {subtitle && <p className="mt-1 text-sm sm:text-base text-slate-500">{subtitle}</p>}
       </div>
-      {action && <div className="flex shrink-0 gap-2">{action}</div>}
+      {action && <div className="flex shrink-0 gap-2 self-start sm:self-auto">{action}</div>}
     </div>
   )
 }
